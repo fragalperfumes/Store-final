@@ -1,5 +1,5 @@
 {% assign prod = section.settings.product %}
-{% if prod == blank %}{% assign prod = collections.all.products.first %}{% endif %}
+{% if prod == blank %}{% assign prod = all_products['zaran-50ml'] %}{% endif %}
 {% assign prod2 = section.settings.product2 %}
 {% assign fp_pct = 38 %}{% if prod and prod.compare_at_price > prod.price %}{% assign fp_pct = prod.compare_at_price | minus: prod.price | times: 100.0 | divided_by: prod.compare_at_price | round %}{% endif %}
 {% assign abwa_pct = 15 %}{% if prod2 and prod2.compare_at_price > prod2.price %}{% assign abwa_pct = prod2.compare_at_price | minus: prod2.price | times: 100.0 | divided_by: prod2.compare_at_price | round %}{% endif %}
@@ -24,7 +24,6 @@
         </a>
       </div>
       <div class="pcard-body">
-        <div class="pcard-tag">BEST SELLER</div>
         <div class="pcard-tag">For Men's</div>
         <h3 class="pcard-name">{% if prod %}{{ prod.title | replace: '50ML', '<span class="pcard-vol">50ML</span>' }}{% else %}ZARAN <span class="pcard-vol">50ML</span>{% endif %}</h3>
         <div class="pcard-price">

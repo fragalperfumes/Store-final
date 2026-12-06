@@ -1,4 +1,4 @@
-{% assign zp = collections.all.products.first %}
+{% assign zp = all_products['zaran-50ml'] %}
 <header class="site">
   <div class="header-in">
     <a class="logo" data-logo-scroll href="{{ routes.root_url }}" aria-label="FRAGAL Perfumes — back to the home page">
@@ -14,7 +14,7 @@
         <a href="{{ routes.root_url }}#shop" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">SHOP ALL <svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
         <div class="nav-dropdown">
           <a class="nav-sub-link" href="{{ routes.root_url }}#shop">Best Seller</a>
-          <a class="nav-sub-link" href="{{ routes.root_url }}#shop">Men's Perfumes</a>
+          <a class="nav-sub-link" href="{{ routes.root_url }}products/zaran-50ml">Men's Perfumes</a>
           <a class="nav-sub-link" href="{{ routes.root_url }}products/abwa-50ml">Unisex Perfume</a>
         </div>
       </div>
@@ -68,7 +68,7 @@
       <button type="button" class="drawer-toggle" id="drawerShopToggle" aria-expanded="false" aria-controls="drawerShopSub">SHOP ALL <svg class="drawer-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="drawer-sub" id="drawerShopSub">
         <a class="nav-sub-link" href="{{ routes.root_url }}#shop">Best Seller</a>
-        <a class="nav-sub-link" href="{{ routes.root_url }}#shop">Men's Perfumes</a>
+        <a class="nav-sub-link" href="{{ routes.root_url }}products/zaran-50ml">Men's Perfumes</a>
         <a class="nav-sub-link" href="{{ routes.root_url }}products/abwa-50ml">Unisex Perfume</a>
       </div>
     </div>

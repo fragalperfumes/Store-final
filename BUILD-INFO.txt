@@ -1,5 +1,5 @@
 FRAGAL PERFUMES — Shopify theme
-Build: 2026-12-06-pack31
+Build: 2026-12-06-pack33
 
 Included in this build:
 1. Footer page templates: Shipping, Return & Refund, Exchange, Cancellation, Privacy, Terms, FAQ (templates/page.*.json)
@@ -37,3 +37,5 @@ Included in this build:
 35. Header is now black with the gold logo and cream nav links, gold top/bottom lines (desktop shows the full nav; the hamburger shows only on mobile).
 36. Section heading "BEST SELLER PERFUME" is now "OUR PERFUMES"; reviews heading "From our customers" is now "Customers Reviews".
 37. Card eyebrows: ZARAN "For Men's", ABWA "For Unisex" (home page, Shop All and the ABWA product page).
+38. Nav links fix (pack32, 6 Dec 2026): SHOP ALL dropdown — "Men's Perfumes" now opens the ZARAN product page (/products/zaran-50ml) instead of Shop All; "Unisex Perfume" still opens the ABWA product page (/products/abwa-50ml). Applies to the desktop dropdown and the mobile drawer. "Best Seller" still opens Shop All, unchanged. Everything else is exactly as pack31.
+39. Slot-1 fallback + equal cards (pack33, 6 Dec 2026): the home-page first card no longer falls back to "the first product in the store" (which became ABWA once it was created, so both cards showed ABWA with the ZARAN lines). Blank slot 1 now falls back to ZARAN via all_products['zaran-50ml'] — same fix applied to the header quick-view data and the footer "ZARAN 50ML" link, which used the same first-product fallback. The hardcoded "BEST SELLER" tag is removed from the ZARAN card, so both cards now carry exactly one eyebrow line (ZARAN "For Men's", ABWA "For Unisex") and sit at equal height. Everything else is exactly as pack32.
