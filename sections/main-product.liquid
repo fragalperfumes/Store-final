@@ -1,6 +1,6 @@
 {% assign prod = product %}
-{% assign fixed_gallery = false %}{% if prod.handle == 'zaran' or prod.handle == 'zaran-50ML' %}{% assign fixed_gallery = true %}{% endif %}
-{% assign abwa_gallery = false %}{% if prod.handle == 'abwa' or prod.handle == 'abwa-50ML' %}{% assign abwa_gallery = true %}{% endif %}
+{% assign fixed_gallery = false %}{% if prod.handle == 'zaran' or prod.handle == 'zaran-50ml' %}{% assign fixed_gallery = true %}{% endif %}
+{% assign abwa_gallery = false %}{% if prod.handle == 'abwa' or prod.handle == 'abwa-50ml' %}{% assign abwa_gallery = true %}{% endif %}
 {% assign badge_pct = 0 %}{% if prod.compare_at_price > prod.price %}{% assign badge_pct = prod.compare_at_price | minus: prod.price | times: 100.0 | divided_by: prod.compare_at_price | round %}{% endif %}
 <section aria-label="{{ prod.title | escape }} — product page">
   <div class="pd-wrap">

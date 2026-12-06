@@ -118,15 +118,15 @@
     if(!searchPanel || !searchInput || !searchResults) return;
     var q = searchInput.value.trim();
     if(!q){ searchResults.innerHTML = '<div class="search-hint">Type to search products and pages</div>'; return; }
-    var prod = null;
-    var pn = searchPanel.getAttribute('data-prod-name') || 'ZARAN 50ML';
-    if(sMatch(pn, 'zaran perfume parfum fragrance scent fragal men mens mard fresh floral 50ml 50 ml bottle spray attar signature', q)){
-      prod = { name: pn, sub: searchPanel.getAttribute('data-prod-sub') || '', url: searchPanel.getAttribute('data-prod-url') || '#shop', img: searchPanel.getAttribute('data-prod-img') || '', price: searchPanel.getAttribute('data-prod-price') || '', was: searchPanel.getAttribute('data-prod-was') || '' };
-    }
+    var SEARCH_PRODUCTS = [
+      { name: searchPanel.getAttribute('data-prod-name') || 'ZARAN 50ML', sub: searchPanel.getAttribute('data-prod-sub') || '', url: searchPanel.getAttribute('data-prod-url') || '#shop', img: searchPanel.getAttribute('data-prod-img') || '', price: searchPanel.getAttribute('data-prod-price') || '', was: searchPanel.getAttribute('data-prod-was') || '', keys: 'zaran perfume parfum fragrance scent fragal men mens mard fresh floral 50ml 50 ml bottle spray attar signature' },
+      { name: searchPanel.getAttribute('data-prod2-name') || 'ABWA 50ML', sub: searchPanel.getAttribute('data-prod2-sub') || '', url: searchPanel.getAttribute('data-prod2-url') || '/products/abwa-50ml', img: searchPanel.getAttribute('data-prod2-img') || '', price: searchPanel.getAttribute('data-prod2-price') || '', was: searchPanel.getAttribute('data-prod2-was') || '', keys: 'abwa perfume parfum fragrance scent fragal unisex light decent soft smooth 50ml 50 ml bottle spray attar everyday' }
+    ];
+    var prods = SEARCH_PRODUCTS.filter(function(p){ return sMatch(p.name, p.keys, q); });
     var pages = SEARCH_PAGES.filter(function(p){ return sMatch(p.name, p.keys, q); });
-    if(!prod && !pages.length){ searchResults.innerHTML = '<div class="search-empty">No results found for <b>&ldquo;' + escHtml(q) + '&rdquo;</b><br>Try &ldquo;zaran&rdquo;, &ldquo;perfume&rdquo;, &ldquo;shipping&rdquo; or &ldquo;returns&rdquo;.</div>'; return; }
+    if(!prods.length && !pages.length){ searchResults.innerHTML = '<div class="search-empty">No results found for <b>&ldquo;' + escHtml(q) + '&rdquo;</b><br>Try &ldquo;zaran&rdquo;, &ldquo;abwa&rdquo;, &ldquo;perfume&rdquo;, &ldquo;shipping&rdquo; or &ldquo;returns&rdquo;.</div>'; return; }
     var html = '';
-    if(prod){ html += '<div class="search-group-label">PRODUCTS</div><a class="search-item" href="' + prod.url + '">' + (prod.img ? '<img src="' + prod.img + '" alt="">' : '') + '<span class="si-main"><span class="si-name">' + escHtml(prod.name) + '</span><span class="si-sub">' + escHtml(prod.sub) + '</span></span><span class="si-price"><b>' + prod.price + '</b>' + (prod.was ? '<s>' + prod.was + '</s>' : '') + '</span></a>'; }
+    if(prods.length){ html += '<div class="search-group-label">PRODUCTS</div>'; prods.forEach(function(prod){ html += '<a class="search-item" href="' + prod.url + '">' + (prod.img ? '<img src="' + prod.img + '" alt="">' : '') + '<span class="si-main"><span class="si-name">' + escHtml(prod.name) + '</span><span class="si-sub">' + escHtml(prod.sub) + '</span></span><span class="si-price"><b>' + prod.price + '</b>' + (prod.was ? '<s>' + prod.was + '</s>' : '') + '</span></a>'; }); }
     if(pages.length){ html += '<div class="search-group-label">PAGES</div>'; pages.forEach(function(p){ html += '<a class="search-item" href="' + p.url + '"><span class="si-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/></svg></span><span class="si-main"><span class="si-name">' + p.name + '</span></span><span class="si-arrow" aria-hidden="true">\u203A</span></a>'; }); }
     searchResults.innerHTML = html;
   }
@@ -168,12 +168,12 @@
       return fetch('/cart/change.js', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify({ line: line, quantity: q }) });
     }).then(function(r){ return r ? r.json() : null; }).then(function(cart){ if(cart) renderCart(cart); }).catch(function(){ toast('Could not update your cart — please try again'); });
   }
-  function addToCart(variantId, quantity){
-    if(!variantId){ toast('Please select the ZARAN product in the theme editor (Featured product section)'); return; }
+  function addToCart(variantId, quantity, prodName){
+    if(!variantId){ toast('Please select a product in the theme editor (Featured product section)'); return; }
     fetch('/cart/add.js', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify({ items:[{ id: variantId, quantity: quantity }] }) })
       .then(function(r){ if(!r.ok) throw new Error('add failed'); return r.json(); })
       .then(function(){ return refreshCart(); })
-      .then(function(){ toast('ZARAN 50ML added to cart'); openCart(); })
+      .then(function(){ toast((prodName || 'Product') + ' added to cart'); openCart(); })
       .catch(function(){ toast('Could not add to cart \u2014 please try again'); });
   }
   /* ADD TO CART aur BUY NOW — dono item add karke cart drawer kholte hain (preview jaisa) */
@@ -181,7 +181,10 @@
     btn.addEventListener('click', function(){
       var vid = btn.getAttribute('data-variant-id');
       var sel = document.getElementById('variantSelect'); if(sel && sel.value && btn.closest('.pd-info')) vid = sel.value;
-      addToCart(vid ? parseInt(vid, 10) : null, 1);
+      var pname = '';
+      var card = btn.closest('.pcard'); if(card){ var cn = card.querySelector('.pcard-name'); if(cn) pname = cn.textContent.replace(/\s+/g, ' ').trim(); }
+      if(!pname){ var info = btn.closest('.pd-info'); if(info){ var h1 = info.querySelector('h1'); if(h1) pname = h1.textContent.replace(/\s+/g, ' ').trim(); } }
+      addToCart(vid ? parseInt(vid, 10) : null, 1, pname);
     });
   });
   var vs = document.getElementById('variantSelect');

@@ -12,6 +12,7 @@
         <ul>
           <li><a href="/collections/all">Shop All</a></li>
           <li>{% assign zp = all_products['zaran-50ml'] %}<a href="{% if zp %}{{ zp.url }}{% else %}#shop{% endif %}">ZARAN 50ML</a></li>
+          <li>{% assign ap = all_products['abwa-50ml'] %}<a href="{% if ap %}{{ ap.url }}{% else %}/products/abwa-50ml{% endif %}">ABWA 50ML</a></li>
           <li><a href="/pages/faq">FAQ</a></li>
         </ul>
       </div>
