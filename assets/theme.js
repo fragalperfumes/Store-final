@@ -60,6 +60,15 @@
   if(drawerShopToggle) drawerShopToggle.addEventListener('click', function(){ var g = drawerShopToggle.closest('.drawer-group'); var o = g ? g.classList.toggle('open') : false; drawerShopToggle.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   /* logo click — FIX 12 (pack12): header aur drawer ke logos ASAL home links hain (header.liquid me href = routes.root_url) aur theme.js unhe bilkul NAHI rokta — yahan koi logo handler hi nahi. Kisi bhi page (Contact, product, policy page) par logo click = MAIN home page poori tarah load hota hai, bilkul wesay jesy website naye siray se kholi ho; home page par logo click = home page dobara load. Pack11 ka preventDefault + forced same-page refresh HATA diya gaya: us se logo WAHI page refresh kar deta tha jis par user hota tha, home nahi khulta tha. */
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* logo click (pack35): home page par logo = smooth scroll to top, page reload NAHI hota; kisi aur page (product, policy, collection) se logo = normal navigation se home page khulta hai, roka NAHI jata. Sirf a.logo links par lagta hai — baaki links ko nahi chherta. (Pehle koi logo handler nahi tha: home par click poora page reload kar deta tha, jo user ko "refresh ho kar usi page par rehna" lagta tha.) */
+  document.querySelectorAll('a.logo').forEach(function(l){
+    l.addEventListener('click', function(e){
+      var onHome = window.location.pathname === '/' || window.location.pathname === '';
+      if(!onHome) return;
+      e.preventDefault(); closeNav();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
   /* active nav highlight — scroll-spy (preview wale 6 tabs) */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainNav a:not(.nav-sub-link), .drawer-links a:not(.nav-sub-link)'));
   var MAP = { home:'HOME', shop:'SHOP ALL', reviews:'REVIEWS', faq:'FAQ', contact:'CONTACT US' };
