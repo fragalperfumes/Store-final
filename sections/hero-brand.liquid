@@ -16,8 +16,8 @@
         <a class="hero-duo-card" href="{% if ap %}{{ ap.url }}{% else %}/products/abwa-50ml{% endif %}">
           <span class="hero-duo-tag">For Unisex</span>
           <span class="hero-duo-name">ABWA</span>
-          <span class="hero-duo-price">{% if ap %}{{ ap.price | money }}{% else %}Rs. 3,990{% endif %}</span>
-          <span class="hero-duo-note">Free Delivery</span>
+          <span class="hero-duo-price">{% if ap %}{{ ap.price | money }}{% else %}Rs. 3,990{% endif %} <s>{% if ap and ap.compare_at_price > ap.price %}{{ ap.compare_at_price | money }}{% else %}Rs. 4,690{% endif %}</s></span>
+          <span class="hero-duo-note">15% Off &middot; Free Delivery</span>
         </a>
       </div>
       <div class="hero-duo-ctas">
