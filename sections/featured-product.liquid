@@ -1,6 +1,7 @@
 {% assign prod = section.settings.product %}
 {% if prod == blank %}{% assign prod = all_products['zaran-50ml'] %}{% endif %}
 {% assign prod2 = section.settings.product2 %}
+{% if prod2 == blank %}{% assign prod2 = all_products['abwa-50ml'] %}{% endif %}
 {% assign fp_pct = 38 %}{% if prod and prod.compare_at_price > prod.price %}{% assign fp_pct = prod.compare_at_price | minus: prod.price | times: 100.0 | divided_by: prod.compare_at_price | round %}{% endif %}
 {% assign abwa_pct = 15 %}{% if prod2 and prod2.compare_at_price > prod2.price %}{% assign abwa_pct = prod2.compare_at_price | minus: prod2.price | times: 100.0 | divided_by: prod2.compare_at_price | round %}{% endif %}
 <section id="shop" class="screen">
@@ -27,7 +28,7 @@
         <div class="pcard-tag">For Men's</div>
         <h3 class="pcard-name">{% if prod %}{{ prod.title | replace: '50ML', '<span class="pcard-vol">50ML</span>' }}{% else %}ZARAN <span class="pcard-vol">50ML</span>{% endif %}</h3>
         <div class="pcard-price">
-          <span class="now">{% if prod %}{{ prod.price | money }}{% else %}Rs. 2,499.00{% endif %}</span>
+          <span class="now">{% if prod %}{{ prod.price | money }}{% else %}Rs. 2,490.00{% endif %}</span>
           <span class="was">{% if prod and prod.compare_at_price > prod.price %}{{ prod.compare_at_price | money }}{% else %}Rs. 3,999.00{% endif %}</span>
         </div>
         <div class="pcard-stars" role="img" aria-label="5 gold stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
