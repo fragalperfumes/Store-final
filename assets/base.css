@@ -38,7 +38,7 @@ button{font-family:var(--sans);cursor:pointer}
    koi JS duplication NAHI. Isi liye duration 22s -> 44s: -50% loop ab 2 sets cover
    karta hai, speed pehle jaisi hi rehti hai. translateZ(0) track ko apni GPU layer
    par rakhta hai taake animation main thread ke layout se atke nahi. */
-.marquee-track{display:inline-flex;gap:0;padding:9px 0;animation:scrollX 44s linear infinite;will-change:transform;transform:translateZ(0)}
+.marquee-track{display:inline-flex;gap:0;padding:9px 0;animation:scrollX 70s linear infinite;will-change:transform;transform:translateZ(0)}
 /* pack22 — marquee hover pause: mouse bar par aye to line wahi ruk jati
    hai jahan thi, mouse hate to usi spot se aage chalti hai (koi jump ya
    restart nahi). Sirf mouse hover par lagta hai — touch par scrolling
