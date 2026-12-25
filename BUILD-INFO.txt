@@ -1,5 +1,5 @@
 FRAGAL PERFUMES — Shopify theme
-Build: 2026-12-25-pack44
+Build: 2026-12-25-pack45
 
 Included in this build:
 1. Footer page templates: Shipping, Return & Refund, Exchange, Cancellation, Privacy, Terms, FAQ (templates/page.*.json)
@@ -50,3 +50,4 @@ Included in this build:
 48. About Us story rewritten for two perfumes (pack42, 25 Dec 2026): the About page no longer speaks of a single fragrance. New "Two Signatures, One House" section introduces ZARAN (bold fresh & floral for men, 8+ hours) and ABWA (light decent unisex, "made to be noticed, not announced", 6+ hours), both 40% concentration with a free 5ml tester in every box; values, founder and promise updated to match ("Two signatures. Honest craft. Fair prices. Scents that stay."). Everything else is exactly as pack41.
 49. ABWA 15% off on hero card (pack43, 25 Dec 2026): the hero ABWA price card now shows the compare-at price struck through (Rs. 4,690 from admin) and "15% Off - Free Delivery", matching the ZARAN card and the OUR PERFUMES card which already showed 15% OFF. Everything else is exactly as pack42.
 50. Mobile design B (pack44, 25 Dec 2026): Hashim changed his mobile choice from A (full-screen photo) to B (photo top, text below). On phones the ZARAN photo now sits on top (42% of screen height, fading into the dark background) with headline, both price cards and buttons below it on plain dark; the whole hero still fits one screen. Desktop unchanged. Everything else is exactly as pack43.
+51. Mobile M2 + bundle offer (pack45, 25 Dec 2026): Hashim picked mobile sample M2 (full-screen photo, text in a dark bottom panel) after pack44's mobile hero overflowed one screen and cut the price cards. Mobile hero now fits one screen exactly: photo full-bleed, one-line ZARAN & ABWA headline, both price cards, bundle button and CTAs all visible, giant FRAGAL watermark hidden on mobile. New bundle offer in the hero (desktop + mobile): "Buy Both - Rs. 5,900 (was Rs. 6,480) - Free Delivery - Save Rs. 580" button adds ZARAN + ABWA to the cart together. IMPORTANT: checkout will only charge Rs. 5,900 after an automatic discount of Rs. 580 (both products in cart) is created in Shopify admin > Discounts; until then the cart total shows Rs. 6,480. Everything else is exactly as pack44.

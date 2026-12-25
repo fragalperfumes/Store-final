@@ -196,6 +196,18 @@
       addToCart(vid ? parseInt(vid, 10) : null, 1, pname);
     });
   });
+  /* bundle offer (pack45): ZARAN + ABWA ek saath cart mein */
+  document.querySelectorAll('[data-add-bundle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var z = btn.getAttribute('data-zaran-variant'), a = btn.getAttribute('data-abwa-variant');
+      if(!z || !a){ toast('Could not add to cart \u2014 please try again'); return; }
+      fetch('/cart/add.js', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify({ items:[{ id: parseInt(z,10), quantity: 1 }, { id: parseInt(a,10), quantity: 1 }] }) })
+        .then(function(r){ if(!r.ok) throw new Error('add failed'); return r.json(); })
+        .then(function(){ return refreshCart(); })
+        .then(function(){ toast('ZARAN + ABWA added to cart'); openCart(); })
+        .catch(function(){ toast('Could not add to cart \u2014 please try again'); });
+    });
+  });
   var vs = document.getElementById('variantSelect');
   if(vs) vs.addEventListener('change', function(){ var o = vs.options[vs.selectedIndex]; document.querySelectorAll('[data-add-to-cart]').forEach(function(b){ b.setAttribute('data-variant-id', vs.value); }); var c = o.getAttribute('data-price'); if(c){ var pv = document.getElementById('productPrice'); if(pv) pv.textContent = money(parseInt(c, 10)); } });
   refreshCart();

@@ -20,6 +20,10 @@
           <span class="hero-duo-note">15% Off &middot; Free Delivery</span>
         </a>
       </div>
+      <button class="hero-duo-bundle" type="button" data-add-bundle {% if zp %}data-zaran-variant="{{ zp.selected_or_first_available_variant.id }}"{% endif %} {% if ap %}data-abwa-variant="{{ ap.selected_or_first_available_variant.id }}"{% endif %}>
+        <span class="hero-duo-bundle-text">Buy Both &mdash; <b>Rs. 5,900</b> <s>Rs. 6,480</s></span>
+        <span class="hero-duo-bundle-note">Free Delivery &middot; Save Rs. 580</span>
+      </button>
       <div class="hero-duo-ctas">
         <a class="hero-duo-btn hero-duo-btn-gold" href="#shop">Shop Both</a>
         <a class="hero-duo-btn hero-duo-btn-ghost" href="/pages/about-us">Our Story</a>
