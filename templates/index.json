@@ -88,10 +88,15 @@
     "cta": {
       "type": "cta-banner",
       "settings": {}
+    },
+    "bundle": {
+      "type": "bundle-offer",
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "bundle",
     "featured",
     "reviews",
     "faq",

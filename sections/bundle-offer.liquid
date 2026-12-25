@@ -1,0 +1,27 @@
+{% assign zp = all_products['zaran-50ml'] %}
+{% assign ap = all_products['abwa-50ml'] %}
+<div class="wrap bundle-wrap">
+  <section class="bundle-banner">
+    <img class="bg" src="{{ 'duo-gift-banner-1920x800-v1.webp' | asset_url }}" alt="ZARAN and ABWA gift duo — the Fragal duo" loading="lazy">
+    <div class="shade"></div>
+    <div class="bundle-in">
+      <p class="bundle-eyebrow">The Fragal Duo &middot; Limited Offer</p>
+      <h2>BUY BOTH,<br><span class="gold">SAVE RS. 580</span></h2>
+      <p>ZARAN for him, ABWA for every day — both 50ML signatures, gift-ready in one box.</p>
+      <div class="bundle-pricelock">
+        <span class="bundle-was">Rs. 6,480</span>
+        <span class="bundle-now">Rs. 5,900</span>
+        <span class="bundle-save">Save Rs. 580</span>
+      </div>
+      <div class="bundle-row">
+        <button class="btn btn-gold" type="button" data-add-bundle {% if zp %}data-zaran-variant="{{ zp.selected_or_first_available_variant.id }}"{% endif %} {% if ap %}data-abwa-variant="{{ ap.selected_or_first_available_variant.id }}"{% endif %}>BUY BOTH
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <span class="bundle-price"><b>Free Delivery</b> across Pakistan</span>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{ "name": "Bundle offer — Buy Both", "settings": [], "presets": [{ "name": "Bundle offer — Buy Both" }] }
+{% endschema %}
