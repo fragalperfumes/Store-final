@@ -1,5 +1,5 @@
 FRAGAL PERFUMES — Shopify theme
-Build: 2026-12-25-pack48
+Build: 2026-12-25-pack49
 
 Included in this build:
 1. Footer page templates: Shipping, Return & Refund, Exchange, Cancellation, Privacy, Terms, FAQ (templates/page.*.json)
@@ -54,3 +54,4 @@ Included in this build:
 52. Bundle offer section between hero and OUR PERFUMES (pack46, 25 Dec 2026): Hashim rejected a third "Both" card - the ZARAN and ABWA cards stay exactly as they are. Instead a new full-width offer section sits between the hero and OUR PERFUMES, in the style of the old 38% launch-offer banner: dark photo banner, "BUY BOTH, SAVE RS. 580", both signatures for Rs. 5,900 instead of Rs. 6,480 with free delivery, and a BUY BOTH button that adds ZARAN + ABWA to the cart together. Checkout still needs the Rs. 580 automatic discount in Shopify admin to charge Rs. 5,900. Everything else is exactly as pack45.
 53. Professional duo banner photo (pack47, 25 Dec 2026): Hashim rejected the sample rounds and asked for one professional result. New AI-generated campaign photo (duo-banner-1920x800-v1.webp) shows the real ZARAN and ABWA bottles side by side on agarwood under a golden spotlight, dark empty space on the left for the offer text. The bundle section now uses this photo with a lighter shade so the bottles show clearly; mobile crops to the bottles with text below. Everything else is exactly as pack46.
 54. Gift Duo design chosen (pack48, 25 Dec 2026): Hashim picked sample G2 "Gift Duo - Gold Ribbon" and asked for the Rs. 5,900 price text to be kept clear and prominent. New campaign photo (duo-gift-banner-1920x800-v1.webp): both real bottles tied with a golden ribbon bow. Price lockup in the section: Rs. 6,480 struck through, huge gold "Rs. 5,900", and a gold "Save Rs. 580" badge, then BUY BOTH button with Free Delivery note. Everything else is exactly as pack47.
+55. Price text style (pack49, 25 Dec 2026): Hashim's screenshot showed the serif old-style numerals in "Rs. 5,900" looked odd; he asked for the 5,900 and 6,480 price text in the same clean bold style as the "SAVE RS. 580" badge. Price lockup now uses Jost bold with clean lining numerals, same sizes. Everything else is exactly as pack48.
